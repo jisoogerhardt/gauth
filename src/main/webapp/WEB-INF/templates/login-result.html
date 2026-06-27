@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>네이버 로그인 결과</title>
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f4f6f8;
+            font-family: Arial, sans-serif;
+        }
+
+        .result-box {
+            width: 480px;
+            padding: 40px;
+            background: white;
+            border: 1px solid #dddddd;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .user-row {
+            display: flex;
+            padding: 12px 0;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        .label {
+            width: 100px;
+            font-weight: bold;
+        }
+
+        .button {
+            display: block;
+            margin-top: 28px;
+            padding: 14px;
+            background: #03c75a;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="result-box">
+
+    <h1>네이버 로그인 성공</h1>
+
+    <div class="user-row">
+        <span class="label">고유 ID</span>
+        <span th:text="${user.id}">
+            사용자 ID
+        </span>
+    </div>
+
+    <div class="user-row">
+        <span class="label">이름</span>
+        <span th:text="${user.name}">
+            사용자 이름
+        </span>
+    </div>
+
+    <div class="user-row">
+        <span class="label">이메일</span>
+        <span th:text="${user.email}">
+            사용자 이메일
+        </span>
+    </div>
+
+    <a class="button"
+       th:href="@{/auth/logout.do}">
+        로그아웃
+    </a>
+
+</div>
+
+</body>
+</html>

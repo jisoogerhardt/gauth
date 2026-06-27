@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>KFTC 네이버 로그인</title>
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f4f6f8;
+            font-family: Arial, sans-serif;
+        }
+
+        .login-box {
+            width: 420px;
+            padding: 40px;
+            background: white;
+            border: 1px solid #dddddd;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        h1 {
+            margin-bottom: 16px;
+            font-size: 26px;
+        }
+
+        p {
+            margin-bottom: 28px;
+            color: #444444;
+            font-size: 17px;
+        }
+
+        .naver-login-button {
+            display: block;
+            padding: 15px 20px;
+            background: #03c75a;
+            color: white;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        .naver-login-button:hover {
+            background: #02b351;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+    <h1>KFTC 네이버 로그인 테스트</h1>
+
+    <p th:text="${message}">
+        네이버 로그인 연동 준비 완료
+    </p>
+
+    <a class="naver-login-button"
+       th:href="@{/auth/naver/login.do}">
+        네이버로 로그인
+    </a>
+
+</div>
+
+</body>
+</html>

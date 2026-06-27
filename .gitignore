@@ -1,0 +1,19 @@
+# Eclipse
+.metadata/
+.settings/
+.classpath
+.project
+
+# Maven
+target/
+
+# Tomcat / logs
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# OAuth secrets
+src/main/resources/config/naver.properties
