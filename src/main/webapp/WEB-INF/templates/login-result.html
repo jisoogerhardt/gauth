@@ -22,7 +22,7 @@
         }
 
         .result-box {
-            width: 480px;
+            width: 520px;
             padding: 40px;
             background: white;
             border: 1px solid #dddddd;
@@ -31,24 +31,44 @@
         }
 
         h1 {
-            text-align: center;
+            margin-top: 0;
             margin-bottom: 30px;
+            text-align: center;
+            font-size: 30px;
+        }
+
+        .status-message {
+            margin-bottom: 24px;
+            padding: 14px;
+            background: #edfdf4;
+            border: 1px solid #b9edcc;
+            border-radius: 6px;
+            color: #087a38;
+            text-align: center;
+            font-weight: bold;
         }
 
         .user-row {
             display: flex;
-            padding: 12px 0;
+            align-items: flex-start;
+            padding: 13px 0;
             border-bottom: 1px solid #eeeeee;
         }
 
         .label {
-            width: 100px;
+            width: 140px;
+            flex-shrink: 0;
             font-weight: bold;
+        }
+
+        .value {
+            flex: 1;
+            word-break: break-all;
         }
 
         .button {
             display: block;
-            margin-top: 28px;
+            margin-top: 18px;
             padding: 14px;
             background: #03c75a;
             color: white;
@@ -56,6 +76,26 @@
             text-decoration: none;
             border-radius: 6px;
             font-weight: bold;
+        }
+
+        .button:hover {
+            background: #02b351;
+        }
+
+        .member-button {
+            background: #1976d2;
+        }
+
+        .member-button:hover {
+            background: #1565c0;
+        }
+
+        .logout-button {
+            background: #444444;
+        }
+
+        .logout-button:hover {
+            background: #222222;
         }
     </style>
 </head>
@@ -66,28 +106,79 @@
 
     <h1>네이버 로그인 성공</h1>
 
+    <div class="status-message">
+        네이버 사용자 정보가 PostgreSQL에 저장되었습니다.
+    </div>
+
     <div class="user-row">
-        <span class="label">고유 ID</span>
-        <span th:text="${user.id}">
-            사용자 ID
+        <span class="label">DB 사용자 번호</span>
+
+        <span class="value"
+              th:text="${user.userSeq}">
+            1
+        </span>
+    </div>
+
+    <div class="user-row">
+        <span class="label">네이버 고유 ID</span>
+
+        <span class="value"
+              th:text="${user.naverId}">
+            네이버 고유 ID
         </span>
     </div>
 
     <div class="user-row">
         <span class="label">이름</span>
-        <span th:text="${user.name}">
+
+        <span class="value"
+              th:text="${user.userName}">
             사용자 이름
         </span>
     </div>
 
     <div class="user-row">
         <span class="label">이메일</span>
-        <span th:text="${user.email}">
+
+        <span class="value"
+              th:text="${user.email}">
             사용자 이메일
         </span>
     </div>
 
-    <a class="button"
+    <div class="user-row">
+        <span class="label">로그인 횟수</span>
+
+        <span class="value"
+              th:text="${user.loginCount}">
+            1
+        </span>
+    </div>
+
+    <div class="user-row">
+        <span class="label">최초 로그인 시각</span>
+
+        <span class="value"
+              th:text="${user.firstLoginAt}">
+            2026-06-27T20:00:00
+        </span>
+    </div>
+
+    <div class="user-row">
+        <span class="label">최근 로그인 시각</span>
+
+        <span class="value"
+              th:text="${user.lastLoginAt}">
+            2026-06-27T20:00:00
+        </span>
+    </div>
+
+    <a class="button member-button"
+       th:href="@{/member/info.do}">
+        인증 사용자 페이지
+    </a>
+
+    <a class="button logout-button"
        th:href="@{/auth/logout.do}">
         로그아웃
     </a>

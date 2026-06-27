@@ -2,7 +2,9 @@ package com.kftc.login.controller;
 
 import java.util.UUID;
 
+import javax.servlet.http.Cookie;
 import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
 import org.springframework.stereotype.Controller;
@@ -10,7 +12,9 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import com.kftc.login.dto.GauthUser;
 import com.kftc.login.dto.NaverUser;
+import com.kftc.login.service.GauthUserService;
 import com.kftc.login.service.NaverLoginService;
 
 @Controller
@@ -20,11 +24,14 @@ public class NaverLoginController {
         "NAVER_LOGIN_STATE";
 
     private final NaverLoginService naverLoginService;
+    private final GauthUserService gauthUserService;
 
     public NaverLoginController(
-            NaverLoginService naverLoginService
+            NaverLoginService naverLoginService,
+            GauthUserService gauthUserService
     ) {
         this.naverLoginService = naverLoginService;
+        this.gauthUserService = gauthUserService;
     }
 
     @GetMapping("/auth/naver/login.do")
@@ -68,6 +75,7 @@ public class NaverLoginController {
             String errorDescription,
 
             HttpServletRequest request,
+            HttpServletResponse response,
             Model model
     ) {
 
@@ -95,7 +103,9 @@ public class NaverLoginController {
                     NAVER_STATE
                 );
 
-            session.removeAttribute(NAVER_STATE);
+            session.removeAttribute(
+                NAVER_STATE
+            );
 
             if (savedState == null
                     || !savedState.equals(state)) {
@@ -118,20 +128,50 @@ public class NaverLoginController {
                         state
                     );
 
-            NaverUser user =
+            NaverUser naverUser =
                 naverLoginService
                     .requestUserProfile(
                         accessToken
                     );
 
+            GauthUser loginUser =
+                gauthUserService
+                    .loginOrRegister(
+                        naverUser
+                    );
+
             session.setAttribute(
                 "loginUser",
-                user
+                loginUser
+            );
+
+            session.setMaxInactiveInterval(
+                30 * 60
+            );
+
+            Cookie loginCookie =
+                new Cookie(
+                    "GAUTH_LOGIN",
+                    "Y"
+                );
+
+            loginCookie.setPath(
+                request.getContextPath()
+            );
+
+            loginCookie.setMaxAge(
+                30 * 60
+            );
+
+            loginCookie.setHttpOnly(true);
+
+            response.addCookie(
+                loginCookie
             );
 
             model.addAttribute(
                 "user",
-                user
+                loginUser
             );
 
             return "login-result";
@@ -149,7 +189,8 @@ public class NaverLoginController {
 
     @GetMapping("/auth/logout.do")
     public String logout(
-            HttpServletRequest request
+            HttpServletRequest request,
+            HttpServletResponse response
     ) {
 
         HttpSession session =
@@ -158,6 +199,23 @@ public class NaverLoginController {
         if (session != null) {
             session.invalidate();
         }
+
+        Cookie loginCookie =
+            new Cookie(
+                "GAUTH_LOGIN",
+                ""
+            );
+
+        loginCookie.setPath(
+            request.getContextPath()
+        );
+
+        loginCookie.setMaxAge(0);
+        loginCookie.setHttpOnly(true);
+
+        response.addCookie(
+            loginCookie
+        );
 
         return "redirect:/index.do";
     }

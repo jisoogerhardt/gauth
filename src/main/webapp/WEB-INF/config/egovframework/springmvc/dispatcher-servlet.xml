@@ -17,9 +17,12 @@
     <!-- com.kftc 아래의 Controller 검색 -->
     <context:component-scan base-package="com.kftc"/>
     
-    <context:property-placeholder
-    location="classpath:config/naver.properties"
-    ignore-unresolvable="false"/>
+		<context:property-placeholder
+		    location="
+		        classpath:config/naver.properties,
+		        classpath:config/db.properties
+		    "
+		    ignore-unresolvable="false"/>
 
  
 
@@ -73,5 +76,73 @@
         <property name="order"
                   value="1"/>
     </bean>
+    
+    
+		    
+		    <!-- PostgreSQL DataSource -->
+		<bean id="dataSource"
+		      class="org.apache.commons.dbcp2.BasicDataSource"
+		      destroy-method="close">
+		
+		    <property name="driverClassName"
+		              value="${db.driver}"/>
+		
+		    <property name="url"
+		              value="${db.url}"/>
+		
+		    <property name="username"
+		              value="${db.username}"/>
+		
+		    <property name="password"
+		              value="${db.password}"/>
+		
+		    <property name="initialSize"
+		              value="2"/>
+		
+		    <property name="maxTotal"
+		              value="10"/>
+		
+		    <property name="maxIdle"
+		              value="5"/>
+		
+		    <property name="minIdle"
+		              value="1"/>
+		</bean>
+		
+		<!-- MyBatis SqlSessionFactory -->
+		<bean id="sqlSessionFactory"
+		      class="org.mybatis.spring.SqlSessionFactoryBean">
+		
+		    <property name="dataSource"
+		              ref="dataSource"/>
+		
+		    <property name="mapperLocations"
+		              value="classpath*:mapper/*Mapper.xml"/>
+		
+		    <property name="typeAliasesPackage"
+		              value="com.kftc.login.dto"/>
+		
+		    <property name="configuration">
+		        <bean class="org.apache.ibatis.session.Configuration">
+		
+		            <property name="mapUnderscoreToCamelCase"
+		                      value="true"/>
+		
+		        </bean>
+		    </property>
+		</bean>
+		
+		<!-- Mapper 인터페이스 자동 검색 -->
+		<bean class="org.mybatis.spring.mapper.MapperScannerConfigurer">
+		
+		    <property name="basePackage"
+		              value="com.kftc.login.mapper"/>
+		
+		    <property name="sqlSessionFactoryBeanName"
+		              value="sqlSessionFactory"/>
+		</bean>
+		
 
+    
+ 
 </beans>

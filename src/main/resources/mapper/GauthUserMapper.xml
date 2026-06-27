@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.kftc.login.mapper.GauthUserMapper">
+
+    <resultMap id="gauthUserResultMap"
+               type="com.kftc.login.dto.GauthUser">
+
+        <id property="userSeq"
+            column="user_seq"/>
+
+        <result property="naverId"
+                column="naver_id"/>
+
+        <result property="userName"
+                column="user_name"/>
+
+        <result property="email"
+                column="email"/>
+
+        <result property="loginCount"
+                column="login_count"/>
+
+        <result property="firstLoginAt"
+                column="first_login_at"/>
+
+        <result property="lastLoginAt"
+                column="last_login_at"/>
+
+        <result property="createdAt"
+                column="created_at"/>
+
+        <result property="updatedAt"
+                column="updated_at"/>
+
+    </resultMap>
+
+    <select id="selectByNaverId"
+            resultMap="gauthUserResultMap">
+
+        SELECT
+            user_seq,
+            naver_id,
+            user_name,
+            email,
+            login_count,
+            first_login_at,
+            last_login_at,
+            created_at,
+            updated_at
+        FROM public.gauth_user
+        WHERE naver_id = #{naverId}
+
+    </select>
+
+    <insert id="insertUser"
+            parameterType="com.kftc.login.dto.GauthUser"
+            useGeneratedKeys="true"
+            keyProperty="userSeq"
+            keyColumn="user_seq">
+
+        INSERT INTO public.gauth_user (
+            naver_id,
+            user_name,
+            email,
+            login_count,
+            first_login_at,
+            last_login_at,
+            created_at,
+            updated_at
+        )
+        VALUES (
+            #{naverId},
+            #{userName},
+            #{email},
+            1,
+            CURRENT_TIMESTAMP,
+            CURRENT_TIMESTAMP,
+            CURRENT_TIMESTAMP,
+            CURRENT_TIMESTAMP
+        )
+
+    </insert>
+
+    <update id="updateLoginInfo"
+            parameterType="com.kftc.login.dto.GauthUser">
+
+        UPDATE public.gauth_user
+        SET
+            user_name = #{userName},
+            email = #{email},
+            login_count = login_count + 1,
+            last_login_at = CURRENT_TIMESTAMP,
+            updated_at = CURRENT_TIMESTAMP
+        WHERE naver_id = #{naverId}
+
+    </update>
+
+</mapper>

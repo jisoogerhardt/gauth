@@ -17,3 +17,4 @@ Thumbs.db
 
 # OAuth secrets
 src/main/resources/config/naver.properties
+src/main/resources/config/db.properties
